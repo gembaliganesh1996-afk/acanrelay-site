@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AcanRelay — 24/7 AI Receptionist for Foundation Repair &amp; Waterproofing</title>
+  <style>
+    :root {
+      --bg: #0b111a;
+      --surface: #131c2b;
+      --surface-2: #192538;
+      --text: #f3f6fa;
+      --muted: #a6b4c8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 17, 26, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; }
+    .brand span { color: var(--accent); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #06101a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-left: 10px;
+    }
+    .hero { padding: 76px 0 56px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.12; margin-bottom: 18px; max-width: 18ch; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 60ch; margin-bottom: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 28px 0 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    .section-title { font-size: 1.65rem; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 20px; }
+    .tracker-preview {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-x: auto;
+      margin-bottom: 64px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 720px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); font-weight: 600; }
+    .pill {
+      color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      margin-bottom: 64px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">ACAN<span>RELAY</span></div>
+      <div>
+        <a class="btn" href="#book-demo">Book a Live Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Voice-First Revenue Recovery · US Contractors</div>
+      <h1>Never lose a foundation repair lead to voicemail again.</h1>
+      <p class="lead">
+        AcanRelay answers homeowner calls 24/7, qualifies cracks, bowing walls, and basement seepage,
+        books inspections directly on your calendar, and logs clean leads to your tracker.
+      </p>
+      <a class="btn" href="#book-demo">Schedule Walkthrough</a>
+      <a class="btn btn-secondary" href="#how-it-works">See How It Works</a>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="section-title">Built for busy field crews</h2>
+      <p class="section-sub">Your estimator stays on the job site while every incoming call is captured and scheduled.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Instant Voice Reception</h3>
+          <p>Sarah answers after-hours and overflow calls naturally, capturing property addresses and symptom details.</p>
+        </div>
+        <div class="card">
+          <h3>2. Live Calendar Booking</h3>
+          <p>Checks real-time inspection slots and locks appointments straight into your scheduling calendar with confirmations.</p>
+        </div>
+        <div class="card">
+          <h3>3. Clean Lead Logging</h3>
+          <p>Pushes structured caller records, phone numbers, and local inspection times straight into your spreadsheet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Sample Lead Tracker Output</h2>
+      <p class="section-sub">Every confirmed booking lands ready for dispatch.</p>
+      <div class="tracker-preview">
+        <table>
+          <thead>
+            <tr>
+              <th>Date Logged</th>
+              <th>Caller</th>
+              <th>Phone</th>
+              <th>Property Address</th>
+              <th>Inspection Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dec 26, 2026 4:36 AM</td>
+              <td>Kevin Reed</td>
+              <td>+18175550128</td>
+              <td>920 Elm St, Fort Worth, TX 76102</td>
+              <td>Dec 30, 2026 9:00 AM</td>
+              <td><span class="pill">Booked</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="book-demo" class="cta-box">
+      <h2 class="section-title">Test a live foundation-repair call</h2>
+      <p class="section-sub">
+        Swap <code>CAL_BOOKING_URL_PLACEHOLDER</code> with your Cal.com link before sending outreach decks.
+      </p>
+      <a class="btn" href="CAL_BOOKING_URL_PLACEHOLDER" target="_blank" rel="noopener">Open Booking Calendar</a>
+    </section>
+  </main>
+
+  <footer>
+    <div>ACAN Solutions · AcanRelay</div>
+    <div>Contact: <a href="mailto:Gembaliganesh1996@gmail.com">Gembaliganesh1996@gmail.com</a></div>
+  </footer>
+</body>
+</html>
