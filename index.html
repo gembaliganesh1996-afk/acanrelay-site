@@ -16,6 +16,7 @@
       --border: rgba(255, 255, 255, 0.1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -25,11 +26,11 @@
     .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
     header {
       border-bottom: 1px solid var(--border);
-      padding: 20px 0;
+      padding: 18px 0;
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(11, 17, 26, 0.9);
+      background: rgba(11, 17, 26, 0.92);
       backdrop-filter: blur(10px);
     }
     .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
@@ -45,14 +46,16 @@
       border-radius: 8px;
       border: none;
       cursor: pointer;
+      transition: opacity 0.15s ease;
     }
+    .btn:hover { opacity: 0.9; }
     .btn-secondary {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
-      margin-left: 10px;
     }
-    .hero { padding: 76px 0 56px; }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .hero { padding: 68px 0 44px; }
     .eyebrow {
       display: inline-block;
       font-size: 0.85rem;
@@ -65,6 +68,34 @@
     }
     h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.12; margin-bottom: 18px; max-width: 18ch; }
     .lead { color: var(--muted); font-size: 1.12rem; max-width: 60ch; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .demo-section { padding: 12px 0 64px; }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .video-card video {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    .demo-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 18px;
+      padding: 4px 4px 0;
+    }
+    .pilot-note { color: var(--muted); font-size: 0.94rem; }
+    .pilot-note strong { color: var(--text); }
+
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 28px 0 64px; }
     .card {
       background: var(--surface);
@@ -84,7 +115,7 @@
       overflow-x: auto;
       margin-bottom: 64px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 720px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 780px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
     th { color: var(--accent); font-weight: 600; }
     .pill {
@@ -101,6 +132,11 @@
       border-radius: 14px;
       padding: 36px;
       margin-bottom: 64px;
+    }
+    .cta-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 14px;
     }
     footer {
       border-top: 1px solid var(--border);
@@ -122,7 +158,7 @@
     <div class="container nav">
       <div class="brand">ACAN<span>RELAY</span></div>
       <div>
-        <a class="btn" href="#book-demo">Book a Live Demo</a>
+        <a class="btn" href="https://cal.com/acanrelay-demo/live-demo" target="_blank" rel="noopener noreferrer">Book a Live Demo</a>
       </div>
     </div>
   </header>
@@ -135,8 +171,29 @@
         AcanRelay answers homeowner calls 24/7, qualifies cracks, bowing walls, and basement seepage,
         books inspections directly on your calendar, and logs clean leads to your tracker.
       </p>
-      <a class="btn" href="#book-demo">Schedule Walkthrough</a>
-      <a class="btn btn-secondary" href="#how-it-works">See How It Works</a>
+      <div class="hero-actions">
+        <a class="btn" href="#live-demo">Watch 2-Min Live Demo</a>
+        <a class="btn btn-secondary" href="https://cal.com/acanrelay-demo/live-demo" target="_blank" rel="noopener noreferrer">Book a 15-Min Walkthrough</a>
+      </div>
+    </section>
+
+    <section id="live-demo" class="demo-section">
+      <h2 class="section-title">Watch Sarah book a real inspection in 2 minutes</h2>
+      <p class="section-sub">
+        Unedited live test call — answers immediately, checks open calendar slots, and logs the booking in real time.
+      </p>
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="/demo.mp4" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+        <div class="demo-footer">
+          <p class="pilot-note">
+            <strong>7-Day Free After-Hours Pilot:</strong> Test Sarah on missed calls without changing your business phone number.
+          </p>
+          <a class="btn" href="https://cal.com/acanrelay-demo/live-demo" target="_blank" rel="noopener noreferrer">Book a 15-Min Live Demo</a>
+        </div>
+      </div>
     </section>
 
     <section id="how-it-works">
@@ -149,11 +206,11 @@
         </div>
         <div class="card">
           <h3>2. Live Calendar Booking</h3>
-          <p>Checks real-time inspection slots and locks appointments straight into your scheduling calendar with confirmations.</p>
+          <p>Checks real-time inspection slots and locks appointments straight into your Google or Outlook calendar with confirmations.</p>
         </div>
         <div class="card">
           <h3>3. Clean Lead Logging</h3>
-          <p>Pushes structured caller records, phone numbers, and local inspection times straight into your spreadsheet.</p>
+          <p>Pushes structured caller records, phone numbers, issue notes, and local inspection times straight into your lead sheet.</p>
         </div>
       </div>
     </section>
@@ -169,17 +226,19 @@
               <th>Caller</th>
               <th>Phone</th>
               <th>Property Address</th>
+              <th>Issue &amp; Notes</th>
               <th>Inspection Time</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Dec 26, 2026 4:36 AM</td>
-              <td>Kevin Reed</td>
-              <td>+18175550128</td>
-              <td>920 Elm St, Fort Worth, TX 76102</td>
-              <td>Dec 30, 2026 9:00 AM</td>
+              <td>Dec 29, 2026 7:43 AM</td>
+              <td>Mark Davis</td>
+              <td>+1 817-555-0194</td>
+              <td>415 Oak Ridge Dr, Plano, TX 75023</td>
+              <td>Exterior brick stair-step crack, crawlspace dampness</td>
+              <td>Dec 29, 2026 11:00 AM</td>
               <td><span class="pill">Booked</span></td>
             </tr>
           </tbody>
@@ -190,16 +249,17 @@
     <section id="book-demo" class="cta-box">
       <h2 class="section-title">Hear AcanRelay handle a live foundation-repair call</h2>
       <p class="section-sub">
-        Pick a 15-minute slot to test Sarah live and see bookings flow straight into your calendar and lead sheet.
+        Pick a 15-minute slot to test Sarah live and see how a 7-day free after-hours pilot plugs into your existing phone line via simple call forwarding.
       </p>
-      <a class="btn" href="https://cal.com/acanrelay-demo/live-demo" target="_blank" rel="noopener">Book a 15-Min Walkthrough</a>
+      <a class="btn" href="https://cal.com/acanrelay-demo/live-demo" target="_blank" rel="noopener noreferrer">Book a 15-Min Walkthrough</a>
+      <p class="cta-meta">No new phone number required · Keep your existing calendar · Cancel anytime</p>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
       <div>ACAN Solutions · AcanRelay</div>
-      <div>Contact: <a href="mailto:Gembaliganesh1996@gmail.com">Gembaliganesh1996@gmail.com</a></div>
+      <div>Support &amp; Inquiries: <a href="mailto:acanrelay.support@gmail.com">acanrelay.support@gmail.com</a></div>
     </div>
   </footer>
 </body>
