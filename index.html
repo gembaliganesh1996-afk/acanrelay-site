@@ -7,7 +7,7 @@
   <meta name="description" content="AcanRelay answers after-hours and overflow calls 24/7 for US foundation repair and basement waterproofing contractors, filters out renters and out-of-area calls, books estimator slots live, and logs clean dispatch records." />
   <link rel="icon" type="image/png" href="./logo.png" />
 
-  <!-- Real Editorial & Technical Fonts -->
+  <!-- Editorial & Technical Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -44,18 +44,13 @@
   </script>
 
   <style>
-    :root {
-      --copper: #F97316;
-      --obsidian: #080F1D;
-    }
-
     body {
       background-color: #F6F5F0;
       color: #0F172A;
       overflow-x: hidden;
     }
 
-    /* Top Scroll Reading Progress Bar */
+    /* Top Scroll Progress Bar */
     #scrollProgress {
       position: fixed;
       top: 0;
@@ -65,6 +60,16 @@
       background: linear-gradient(90deg, #38BDF8, #F97316);
       z-index: 100;
       transition: width 0.08s linear;
+    }
+
+    /* Solid Dark Sticky Header — Never Transparent Over Light Sections */
+    .site-header {
+      background-color: #080F1D;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      transition: box-shadow 0.25s ease;
+    }
+    .site-header.is-scrolled {
+      box-shadow: 0 10px 30px -10px rgba(5, 9, 18, 0.65);
     }
 
     /* Architectural Engineering Grid + Subtle Ambient Glow */
@@ -81,9 +86,8 @@
     /* Smooth Scroll-Reveal Choreography */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.is-visible {
       opacity: 1;
@@ -93,22 +97,23 @@
     .delay-2 { transition-delay: 0.16s; }
     .delay-3 { transition-delay: 0.24s; }
 
-    /* Live Voice Equalizer Waveform */
+    /* Live Voice Equalizer Waveform (Explicit Fallback Heights Included) */
     .wave-bar {
       width: 3px;
       border-radius: 999px;
       background: linear-gradient(180deg, #38BDF8, #10B981);
       animation: eqPulse 1.15s ease-in-out infinite;
     }
-    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
-    .wave-bar:nth-child(3) { animation-delay: 0.30s; }
-    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
-    .wave-bar:nth-child(5) { animation-delay: 0.22s; }
-    .wave-bar:nth-child(6) { animation-delay: 0.38s; }
-    .wave-bar:nth-child(7) { animation-delay: 0.10s; }
+    .wave-bar:nth-child(1) { height: 10px; animation-delay: 0.00s; }
+    .wave-bar:nth-child(2) { height: 18px; animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { height: 24px; animation-delay: 0.30s; }
+    .wave-bar:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { height: 22px; animation-delay: 0.22s; }
+    .wave-bar:nth-child(6) { height: 16px; animation-delay: 0.38s; }
+    .wave-bar:nth-child(7) { height: 11px; animation-delay: 0.10s; }
     @keyframes eqPulse {
-      0%, 100% { height: 7px; opacity: 0.55; }
-      50% { height: 26px; opacity: 1; }
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
     }
 
     /* Continuous Trade Marquee */
@@ -131,21 +136,20 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Interactive Scenario Carousel */
-    .carousel-viewport {
-      overflow: hidden;
-      position: relative;
+    /* Bulletproof Scenario Slides (Never Locked by Reduced Motion) */
+    .scenario-slide {
+      display: none;
     }
-    .carousel-track {
-      display: flex;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+    .scenario-slide.is-active {
+      display: block;
+      animation: slideFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .carousel-slide {
-      min-width: 100%;
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
-    /* Tactile Custom Range Sliders with Live Fill */
+    /* Tactile Custom Range Sliders with Live Track Fill */
     input[type="range"].pro-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -194,7 +198,7 @@
       overflow: hidden;
     }
 
-    /* Hover Elevation */
+    /* Card Hover Elevation */
     .lift-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
@@ -206,19 +210,21 @@
 
     /* Active Trace Step Highlight */
     .trace-step {
-      transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
     .trace-step.active-trace {
-      background-color: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.45);
+      background-color: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .reveal, .marquee-track, .wave-bar, .carousel-track {
-        animation: none !important;
-        transition: none !important;
+      .reveal {
         opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
+      }
+      .marquee-track, .wave-bar, .scenario-slide.is-active {
+        animation: none !important;
       }
     }
   </style>
@@ -227,16 +233,16 @@
   <div id="scrollProgress"></div>
 
   <!-- =========================================================
-       1. DARK OBSIDIAN STICKY HEADER (MATCHES LOGO CONTRAST)
+       1. SOLID DARK OBSIDIAN STICKY HEADER
   ========================================================== -->
-  <header class="sticky top-0 z-50 bg-obsidian-900/92 backdrop-blur-md border-b border-white/10">
+  <header id="siteHeader" class="site-header sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-[72px]">
         <a href="#" class="flex items-center shrink-0" aria-label="ACAN One Relay Home">
           <img src="./logo.png" alt="ACAN One Relay" class="h-9 sm:h-10 w-auto block" />
         </a>
 
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
           <a href="#scenarios" class="hover:text-white transition-colors">Call Scenarios</a>
           <a href="#live-demo" class="hover:text-white transition-colors">Live Call Proof</a>
           <a href="#trade-specs" class="hover:text-white transition-colors">Trade Triage</a>
@@ -248,7 +254,7 @@
         <div class="hidden lg:flex items-center gap-3">
           <a
             href="#live-demo"
-            class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/5 transition-colors"
+            class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
           >
             Hear Sarah Live
           </a>
@@ -278,12 +284,12 @@
 
     <!-- Mobile Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-obsidian-900 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
-      <a href="#scenarios" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5">Call Scenarios</a>
-      <a href="#live-demo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5">Live Call Proof</a>
-      <a href="#trade-specs" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5">Trade Triage</a>
-      <a href="#roi-calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5">ROI Calculator</a>
-      <a href="#pilot" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5">14-Day Pilot</a>
-      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5">FAQ</a>
+      <a href="#scenarios" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">Call Scenarios</a>
+      <a href="#live-demo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">Live Call Proof</a>
+      <a href="#trade-specs" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">Trade Triage</a>
+      <a href="#roi-calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">ROI Calculator</a>
+      <a href="#pilot" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">14-Day Pilot</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">FAQ</a>
       <div class="pt-3">
         <a
           href="https://cal.com/acanrelay-demo/live-demo"
@@ -306,7 +312,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <!-- Left Column -->
           <div class="lg:col-span-6">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-mono tracking-wide text-sky-300 mb-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono tracking-wide text-sky-300 mb-6">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-signal"></span>
@@ -334,14 +340,14 @@
                 href="https://cal.com/acanrelay-demo/live-demo"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/8 hover:bg-white/14 border border-white/15 text-white font-semibold text-base transition-all"
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-all"
               >
                 Claim 14-Day Free Pilot
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
             </div>
 
-            <!-- Concrete Operational Stats Row -->
+            <!-- Operational Stats Row -->
             <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
               <div>
                 <p class="font-mono text-xl sm:text-2xl font-bold text-white">&lt; 2s</p>
@@ -360,31 +366,31 @@
 
           <!-- Right Column: Animated Live Dispatch Console -->
           <div class="lg:col-span-6">
-            <div class="rounded-2xl bg-obsidian-800/90 border border-white/15 shadow-2xl overflow-hidden backdrop-blur-sm">
+            <div class="rounded-2xl bg-obsidian-800/95 border border-white/15 shadow-2xl overflow-hidden">
               <!-- Console Top Bar -->
-              <div class="px-5 py-3.5 bg-obsidian-950/80 border-b border-white/10 flex items-center justify-between">
+              <div class="px-5 py-3.5 bg-obsidian-950 border-b border-white/10 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
                   <div class="flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-signal/80"></span>
                   </div>
-                  <span class="font-mono text-xs text-slate-300">acanrelay-dispatch // live-call-trace</span>
+                  <span class="font-mono text-xs text-slate-300">sample-dispatch-trace</span>
                 </div>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-signal/15 text-signal border border-signal/30">
-                  <span class="w-1.5 h-1.5 rounded-full bg-signal animate-pulse"></span>
-                  AI AGENT: SARAH
+                  <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+                  DEMO SIMULATION
                 </span>
               </div>
 
-              <!-- Live Audio Waveform + Caller Info -->
+              <!-- Live Audio Waveform + Masked Sample Caller Info -->
               <div class="p-5 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
                   <div>
-                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Incoming After-Hours Call · Plano, TX</p>
-                    <p class="font-display text-lg font-bold text-white mt-0.5">Mark Davis <span class="text-sm font-mono font-normal text-slate-400">+1 (817) 555-0194</span></p>
+                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Sample After-Hours Call · Plano, TX</p>
+                    <p class="font-display text-lg font-bold text-white mt-0.5">Mark D. <span class="text-sm font-mono font-normal text-slate-400">+1 (817) 555-01XX</span></p>
                   </div>
-                  <div class="flex items-center gap-2.5 bg-obsidian-950/70 px-3.5 py-2 rounded-xl border border-white/10">
+                  <div class="flex items-center gap-3 bg-obsidian-950 px-3.5 py-2 rounded-xl border border-white/10">
                     <div class="flex items-center gap-1 h-7">
                       <span class="wave-bar"></span>
                       <span class="wave-bar"></span>
@@ -399,37 +405,37 @@
                 </div>
 
                 <!-- Dynamic Transcript Bubble -->
-                <div class="rounded-xl bg-obsidian-950/75 border border-white/10 p-4 min-h-[86px] flex flex-col justify-center">
+                <div class="rounded-xl bg-obsidian-950 border border-white/10 p-4 min-h-[86px] flex flex-col justify-center">
                   <p id="liveSpeakerLabel" class="font-mono text-[11px] uppercase tracking-wider text-copper-400 mb-1">HOMEOWNER · SYMPTOM REPORT</p>
                   <p id="liveTranscriptText" class="text-sm text-slate-200 leading-relaxed">
                     "I noticed a stair-step crack on my exterior brick wall and dampness in the crawlspace — do you do free inspections?"
                   </p>
                 </div>
 
-                <!-- 4-Step Auto-Cycling Dispatch Trace -->
+                <!-- 4-Step Auto-Cycling & Clickable Dispatch Trace -->
                 <div class="space-y-2">
-                  <div class="trace-step active-trace rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3" data-trace="0">
+                  <div class="trace-step active-trace rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer" data-trace="0">
                     <div class="flex items-center gap-2.5">
                       <span class="font-mono text-xs text-sky-300 font-semibold">01</span>
                       <span class="text-xs sm:text-sm text-white font-medium">Homeowner &amp; Service ZIP Verified</span>
                     </div>
                     <span class="font-mono text-[11px] text-signal bg-signal/10 px-2 py-0.5 rounded">75023 · OK</span>
                   </div>
-                  <div class="trace-step rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3" data-trace="1">
+                  <div class="trace-step rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer" data-trace="1">
                     <div class="flex items-center gap-2.5">
                       <span class="font-mono text-xs text-sky-300 font-semibold">02</span>
                       <span class="text-xs sm:text-sm text-white font-medium">Foundation Issue Tagged</span>
                     </div>
                     <span class="font-mono text-[11px] text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded">Brick Crack + Crawlspace</span>
                   </div>
-                  <div class="trace-step rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3" data-trace="2">
+                  <div class="trace-step rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer" data-trace="2">
                     <div class="flex items-center gap-2.5">
                       <span class="font-mono text-xs text-sky-300 font-semibold">03</span>
                       <span class="text-xs sm:text-sm text-white font-medium">Live Estimator Slot Locked</span>
                     </div>
                     <span class="font-mono text-[11px] text-sky-300 bg-sky-400/10 px-2 py-0.5 rounded">11:00 AM CST</span>
                   </div>
-                  <div class="trace-step rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3" data-trace="3">
+                  <div class="trace-step rounded-xl border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer" data-trace="3">
                     <div class="flex items-center gap-2.5">
                       <span class="font-mono text-xs text-sky-300 font-semibold">04</span>
                       <span class="text-xs sm:text-sm text-white font-medium">Sheet Synced &amp; Owner Alert Emailed</span>
@@ -444,7 +450,7 @@
       </div>
 
       <!-- Scrolling Trade Capabilities Strip -->
-      <div class="border-t border-white/10 bg-obsidian-950/75 py-4">
+      <div class="border-t border-white/10 bg-obsidian-950 py-4">
         <div class="marquee-wrap">
           <div class="marquee-track font-mono text-xs uppercase tracking-wider text-slate-300">
             <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Push &amp; Helical Piers</span>
@@ -456,7 +462,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Pier &amp; Beam Shimming</span>
             <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Carbon Fiber Wall Straps</span>
             <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Hydrostatic Basement Seepage</span>
-            <!-- Duplicate set for seamless infinite loop -->
+            <!-- Duplicate for seamless loop -->
             <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Push &amp; Helical Piers</span>
             <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Slab-on-Grade Settlement</span>
             <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Bowing Block Walls</span>
@@ -472,9 +478,9 @@
     </section>
 
     <!-- =========================================================
-         3. INTERACTIVE 4-SCENARIO CALL SLIDER (CAROUSEL)
+         3. INTERACTIVE 4-SCENARIO CALL SLIDER
     ========================================================== -->
-    <section id="scenarios" class="py-16 lg:py-24 bg-stonebg border-b border-slate-200/80">
+    <section id="scenarios" class="py-16 lg:py-24 bg-stonebg border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
           <div class="max-w-2xl">
@@ -495,7 +501,7 @@
           </div>
         </div>
 
-        <!-- Scenario Tabs for Direct Jump -->
+        <!-- Scenario Tabs -->
         <div class="flex flex-wrap gap-2 mb-6 reveal">
           <button type="button" class="scenario-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-900 text-white transition-all" data-slide="0">1. Brick Stair-Step Crack</button>
           <button type="button" class="scenario-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-slide="1">2. Active Storm Seepage</button>
@@ -503,145 +509,143 @@
           <button type="button" class="scenario-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-slide="3">4. Renter / Out-of-Area Filter</button>
         </div>
 
-        <!-- Carousel Viewport -->
-        <div id="scenarioCarousel" class="carousel-viewport rounded-2xl border border-slate-200 bg-white shadow-xl reveal">
-          <div id="carouselTrack" class="carousel-track">
-            <!-- Slide 1 -->
-            <div class="carousel-slide p-6 sm:p-8 lg:p-10">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-mono text-xs font-bold">SATURDAY · 7:43 AM</span>
-                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">INSPECTION BOOKED</span>
-                  </div>
-                  <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Exterior Brick Crack &amp; Crawlspace Dampness</h3>
-                  <div class="space-y-3 text-sm sm:text-base">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <span class="font-mono text-xs font-bold text-slate-500 block mb-1">HOMEOWNER (MARK D.)</span>
-                      "I noticed a stair-step crack along the brick by my garage and the crawlspace smells damp. Are you guys open Saturday?"
-                    </div>
-                    <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
-                      <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
-                      "I can get our estimator out for a free on-site foundation evaluation. Let me confirm you're the homeowner and grab your property address—I have an 11:00 AM slot open."
-                    </div>
-                  </div>
+        <!-- Scenario Card Container -->
+        <div id="scenarioCarousel" class="rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden reveal">
+          <!-- Slide 1 -->
+          <div class="scenario-slide is-active p-6 sm:p-8 lg:p-10" data-slide-panel="0">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-mono text-xs font-bold">SATURDAY · 7:43 AM</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">INSPECTION BOOKED</span>
                 </div>
-                <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
-                  <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Structured Output Sent to Dispatch</p>
-                  <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Foundation Type</span><strong class="text-obsidian-900">Pier &amp; Beam / Crawlspace</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Owner Verified</span><strong class="text-emerald-700">Yes (Homeowner)</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">ZIP Check</span><strong class="text-obsidian-900">75023 · In-Area</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Est. Scope</span><strong class="text-copper-600">Leveling + Moisture</strong></div>
+                <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Exterior Brick Crack &amp; Crawlspace Dampness</h3>
+                <div class="space-y-3 text-sm sm:text-base">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-mono text-xs font-bold text-slate-500 block mb-1">SAMPLE HOMEOWNER (MARK D.)</span>
+                    "I noticed a stair-step crack along the brick by my garage and the crawlspace smells damp. Are you guys open Saturday?"
                   </div>
-                  <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">
-                    Locked on estimator's calendar + confirmation email sent + row logged to Lead Tracker.
+                  <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
+                    <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
+                    "I can get our estimator out for a free on-site foundation evaluation. Let me confirm you're the homeowner and grab your property address—I have an 11:00 AM slot open."
                   </div>
                 </div>
               </div>
-            </div>
-
-            <!-- Slide 2 -->
-            <div class="carousel-slide p-6 sm:p-8 lg:p-10">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 font-mono text-xs font-bold">THURSDAY · 9:42 PM (STORM)</span>
-                    <span class="px-3 py-1 rounded-full bg-copper-500/15 text-copper-600 font-mono text-xs font-bold">URGENT PRIORITY TAG</span>
-                  </div>
-                  <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Active Basement Water Intrusion &amp; Sump Pump Failure</h3>
-                  <div class="space-y-3 text-sm sm:text-base">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <span class="font-mono text-xs font-bold text-slate-500 block mb-1">HOMEOWNER (DAVID B.)</span>
-                      "Heavy rain just hit and water is seeping along our west basement wall—our sump pump isn't keeping up."
-                    </div>
-                    <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
-                      <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
-                      "First, please stay clear of any standing water near electrical panels or outlets, and check your main valve if it could be a pipe. I'm flagging this urgent and locking our earliest 9:00 AM slot tomorrow."
-                    </div>
-                  </div>
+              <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
+                <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Structured Output Sent to Dispatch</p>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Foundation Type</span><strong class="text-obsidian-900">Pier &amp; Beam / Crawlspace</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Owner Verified</span><strong class="text-emerald-700">Yes (Homeowner)</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">ZIP Check</span><strong class="text-obsidian-900">75023 · In-Area</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Est. Scope</span><strong class="text-copper-600">Leveling + Moisture</strong></div>
                 </div>
-                <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
-                  <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Structured Output Sent to Dispatch</p>
-                  <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Safety Advisory</span><strong class="text-emerald-700">Delivered Live</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Priority Flag</span><strong class="text-rose-700">URGENT · Active Water</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">ZIP Check</span><strong class="text-obsidian-900">76102 · In-Area</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Est. Scope</span><strong class="text-copper-600">Drain Tile + Sump</strong></div>
-                  </div>
-                  <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-900 font-medium">
-                    Instant urgent email alert pushed to owner so morning crew arrives first instead of losing the job to a national franchise.
-                  </div>
+                <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">
+                  Locked on estimator's calendar + confirmation email sent + row logged to Lead Tracker.
                 </div>
               </div>
             </div>
+          </div>
 
-            <!-- Slide 3 -->
-            <div class="carousel-slide p-6 sm:p-8 lg:p-10">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 font-mono text-xs font-bold">SUNDAY · 2:15 PM</span>
-                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">HIGH-INTENT CLOSING</span>
-                  </div>
-                  <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Bowing Block Wall Flagged on Home Inspection</h3>
-                  <div class="space-y-3 text-sm sm:text-base">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <span class="font-mono text-xs font-bold text-slate-500 block mb-1">HOMEOWNER (RACHAEL T.)</span>
-                      "We're selling our house and the buyer's inspector found a horizontal crack and bowing on the north wall. How much do wall anchors cost?"
-                    </div>
-                    <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
-                      <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
-                      "Exact stabilization pricing depends on wall deflection and length, so we never guess over the phone. Let's get an estimator out Monday morning so you have a written quote for your closing."
-                    </div>
-                  </div>
+          <!-- Slide 2 -->
+          <div class="scenario-slide p-6 sm:p-8 lg:p-10" data-slide-panel="1">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 font-mono text-xs font-bold">THURSDAY · 9:42 PM (STORM)</span>
+                  <span class="px-3 py-1 rounded-full bg-copper-500/15 text-copper-600 font-mono text-xs font-bold">URGENT PRIORITY TAG</span>
                 </div>
-                <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
-                  <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Structured Output Sent to Dispatch</p>
-                  <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Price Guardrail</span><strong class="text-emerald-700">No Phone Quote Given</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Deadline Captured</span><strong class="text-obsidian-900">Real Estate Closing</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Symptom</span><strong class="text-obsidian-900">Horizontal Crack / Bow</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Est. Scope</span><strong class="text-copper-600">Carbon Fiber / Anchors</strong></div>
+                <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Active Basement Water Intrusion &amp; Sump Pump Failure</h3>
+                <div class="space-y-3 text-sm sm:text-base">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-mono text-xs font-bold text-slate-500 block mb-1">SAMPLE HOMEOWNER (DAVID B.)</span>
+                    "Heavy rain just hit and water is seeping along our west basement wall—our sump pump isn't keeping up."
                   </div>
-                  <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900 font-medium">
-                    Protects your pricing authority while locking a fast-closing, high-ticket structural lead on Sunday afternoon.
+                  <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
+                    <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
+                    "First, please stay clear of any standing water near electrical panels or outlets, and check your main valve if it could be a pipe. I'm flagging this urgent and locking our earliest 9:00 AM slot tomorrow."
                   </div>
                 </div>
               </div>
+              <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
+                <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Structured Output Sent to Dispatch</p>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Safety Advisory</span><strong class="text-emerald-700">Delivered Live</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Priority Flag</span><strong class="text-rose-700">URGENT · Active Water</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">ZIP Check</span><strong class="text-obsidian-900">76102 · In-Area</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Est. Scope</span><strong class="text-copper-600">Drain Tile + Sump</strong></div>
+                </div>
+                <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-900 font-medium">
+                  Instant urgent email alert pushed to owner so morning crew arrives first instead of losing the job to a franchise.
+                </div>
+              </div>
             </div>
+          </div>
 
-            <!-- Slide 4 -->
-            <div class="carousel-slide p-6 sm:p-8 lg:p-10">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-mono text-xs font-bold">TUESDAY · 1:25 PM (OVERFLOW)</span>
-                    <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-900 font-mono text-xs font-bold">TRUCK ROLL SAVED</span>
+          <!-- Slide 3 -->
+          <div class="scenario-slide p-6 sm:p-8 lg:p-10" data-slide-panel="2">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 font-mono text-xs font-bold">SUNDAY · 2:15 PM</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">HIGH-INTENT CLOSING</span>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Bowing Block Wall Flagged on Home Inspection</h3>
+                <div class="space-y-3 text-sm sm:text-base">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-mono text-xs font-bold text-slate-500 block mb-1">SAMPLE HOMEOWNER (RACHAEL T.)</span>
+                    "We're selling our house and the buyer's inspector found a horizontal crack and bowing on the north wall. How much do wall anchors cost?"
                   </div>
-                  <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Polite Screening of Renters, Mobile Homes &amp; Out-of-Area Calls</h3>
-                  <div class="space-y-3 text-sm sm:text-base">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <span class="font-mono text-xs font-bold text-slate-500 block mb-1">CALLER (TENANT · 65 MILES AWAY)</span>
-                      "Hey, I'm renting a mobile home out in Wise County and the floor is sloping—can someone come out tomorrow?"
-                    </div>
-                    <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
-                      <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
-                      "Thanks for calling! We service permanent residential foundations within our metro ZIP codes and require the property owner to authorize inspections. Please have your landlord reach out if they need a referral."
-                    </div>
+                  <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
+                    <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
+                    "Exact stabilization pricing depends on wall deflection and length, so we never guess over the phone. Let's get an estimator out Monday morning so you have a written quote for your closing."
                   </div>
                 </div>
-                <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
-                  <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Estimator Protection Rule Triggered</p>
-                  <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Owner Check</span><strong class="text-rose-700">Renter (Filtered)</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Structure Type</span><strong class="text-rose-700">Excluded Scope</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Calendar Impact</span><strong class="text-emerald-700">Slot Kept Open</strong></div>
-                    <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Logged Status</span><strong class="text-slate-700">Screened Out</strong></div>
+              </div>
+              <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
+                <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Structured Output Sent to Dispatch</p>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Price Guardrail</span><strong class="text-emerald-700">No Phone Quote Given</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Deadline Captured</span><strong class="text-obsidian-900">Real Estate Closing</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Symptom</span><strong class="text-obsidian-900">Horizontal Crack / Bow</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Est. Scope</span><strong class="text-copper-600">Carbon Fiber / Anchors</strong></div>
+                </div>
+                <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900 font-medium">
+                  Protects your pricing authority while locking a fast-closing, high-ticket structural lead on Sunday afternoon.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="scenario-slide p-6 sm:p-8 lg:p-10" data-slide-panel="3">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-mono text-xs font-bold">TUESDAY · 1:25 PM (OVERFLOW)</span>
+                  <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-900 font-mono text-xs font-bold">TRUCK ROLL SAVED</span>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-obsidian-900">Polite Screening of Renters, Mobile Homes &amp; Out-of-Area Calls</h3>
+                <div class="space-y-3 text-sm sm:text-base">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-mono text-xs font-bold text-slate-500 block mb-1">SAMPLE CALLER (TENANT · 65 MILES AWAY)</span>
+                    "Hey, I'm renting a mobile home out in Wise County and the floor is sloping—can someone come out tomorrow?"
                   </div>
-                  <div class="p-3 rounded-lg bg-violet-50 border border-violet-200 text-xs text-violet-900 font-medium">
-                    Saves your estimator a wasted 2-hour drive while keeping every call transcript logged cleanly for your review.
+                  <div class="p-4 rounded-xl bg-obsidian-900 text-slate-100">
+                    <span class="font-mono text-xs font-bold text-sky-400 block mb-1">SARAH (ACANRELAY AI)</span>
+                    "Thanks for calling! We service permanent residential foundations within our metro ZIP codes and require the property owner to authorize inspections. Please have your landlord reach out if they need a referral."
                   </div>
+                </div>
+              </div>
+              <div class="lg:col-span-5 bg-stonebg rounded-xl p-6 border border-slate-200 space-y-3.5">
+                <p class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Estimator Protection Rule Triggered</p>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Owner Check</span><strong class="text-rose-700">Renter (Filtered)</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Structure Type</span><strong class="text-rose-700">Excluded Scope</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Calendar Impact</span><strong class="text-emerald-700">Slot Kept Open</strong></div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200"><span class="text-slate-400 block">Logged Status</span><strong class="text-slate-700">Screened Out</strong></div>
+                </div>
+                <div class="p-3 rounded-lg bg-violet-50 border border-violet-200 text-xs text-violet-900 font-medium">
+                  Saves your estimator a wasted 2-hour drive while keeping every call transcript logged cleanly for your review.
                 </div>
               </div>
             </div>
@@ -669,7 +673,7 @@
             Watch Sarah book a real inspection end-to-end in 2 minutes
           </h2>
           <p class="text-slate-600 text-base sm:text-lg">
-            No actors, no cutaways. Watch Sarah answer, handle an out-of-order email/phone response naturally, verify calendar slots, and write the row live.
+            No actors, no cutaways. Watch Sarah answer a simulated Plano test call, handle an out-of-order email/phone reply naturally, verify calendar slots, and write the row live.
           </p>
         </div>
 
@@ -678,7 +682,7 @@
           <div class="lg:col-span-8">
             <div class="bg-obsidian-900 p-3 sm:p-4 rounded-2xl shadow-2xl border border-obsidian-700">
               <div class="flex items-center justify-between px-2 pb-3 text-xs font-mono text-slate-400">
-                <span>LIVE PROOF // PLANO, TX TEST CALL</span>
+                <span>LIVE PROOF // PLANO, TX SIMULATED CALL</span>
                 <span id="videoTimeBadge" class="text-copper-400">0:00 / 2:01</span>
               </div>
               <video
@@ -759,7 +763,7 @@
     <!-- =========================================================
          5. TRADE-SPECIFIC TRIAGE SPECS & CARRIER FORWARDING TABS
     ========================================================== -->
-    <section id="trade-specs" class="py-16 lg:py-24 bg-stonebg border-b border-slate-200/80">
+    <section id="trade-specs" class="py-16 lg:py-24 bg-stonebg border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-12 reveal">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-electric mb-2">Built Only For Structural &amp; Waterproofing Shops</p>
@@ -771,7 +775,6 @@
           </p>
         </div>
 
-        <!-- 2-Column Trade Qualification Matrix -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
           <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm lift-card reveal">
             <div class="flex items-center gap-3 mb-5">
@@ -804,7 +807,7 @@
           </div>
         </div>
 
-        <!-- Interactive Carrier Setup Tabs (Zero Number Porting Proof) -->
+        <!-- Interactive Carrier Setup Tabs -->
         <div class="bg-obsidian-900 text-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl border border-white/10 reveal">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-5">
@@ -821,7 +824,7 @@
                 <button type="button" class="carrier-tab px-3.5 py-2 rounded-lg text-xs font-mono font-bold bg-white/10 text-slate-300 hover:bg-white/15 transition-colors" data-carrier="tmobile">T-Mobile</button>
                 <button type="button" class="carrier-tab px-3.5 py-2 rounded-lg text-xs font-mono font-bold bg-white/10 text-slate-300 hover:bg-white/15 transition-colors" data-carrier="voip">RingCentral / OpenPhone / VoIP</button>
               </div>
-              <div id="carrierPanel" class="rounded-xl bg-obsidian-950/85 border border-white/10 p-5 font-mono text-xs sm:text-sm space-y-2.5">
+              <div id="carrierPanel" class="rounded-xl bg-obsidian-950 border border-white/10 p-5 font-mono text-xs sm:text-sm space-y-2.5">
                 <p class="text-sky-300 font-bold" id="carrierTitle">VERIZON WIRELESS — NO-ANSWER / BUSY FORWARDING</p>
                 <p class="text-slate-200" id="carrierEnable">Enable: Dial <span class="text-copper-400 font-bold">*71 + [Your Dedicated AcanRelay US Number]</span> and press Call.</p>
                 <p class="text-slate-400" id="carrierDisable">Turn off anytime in 10 seconds: Dial <span class="text-white">*73</span> and press Call.</p>
@@ -902,7 +905,6 @@
                   <div class="bg-white/5 border border-white/10 rounded-xl p-5">
                     <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">Monthly Revenue Leaking to Voicemail</p>
                     <p id="outMonthlyRev" class="font-display text-3xl sm:text-4xl font-extrabold text-copper-400">$20,156</p>
-                    <!-- Visual Revenue Intensity Bar -->
                     <div class="w-full h-2 rounded-full bg-white/10 mt-3 overflow-hidden">
                       <div id="roiBar" class="h-full rounded-full bg-gradient-to-r from-copper-500 to-amber-300 transition-all duration-300" style="width: 38%;"></div>
                     </div>
@@ -929,41 +931,41 @@
     </section>
 
     <!-- =========================================================
-         7. INTERACTIVE FILTERABLE DISPATCH LEAD TRACKER
+         7. INTERACTIVE FILTERABLE DISPATCH LEAD TRACKER (MASKED SAMPLE DATA)
     ========================================================== -->
-    <section class="py-16 lg:py-24 bg-stonebg border-b border-slate-200/80">
+    <section class="py-16 lg:py-24 bg-stonebg border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
           <div class="max-w-2xl">
-            <p class="font-mono text-xs font-bold uppercase tracking-widest text-electric mb-2">Zero Garbled Voicemails</p>
+            <p class="font-mono text-xs font-bold uppercase tracking-widest text-electric mb-2">Sample Dispatch Format · No Real Customer PII</p>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian-900 tracking-tight">
-              Your live dispatch sheet, ready before 8 AM
+              Your private dispatch sheet, ready before 8 AM
             </h2>
           </div>
           <!-- Interactive Sheet Filters -->
           <div class="flex flex-wrap gap-2">
             <button type="button" class="sheet-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian-900 text-white transition-all" data-filter="all">All Calls (4)</button>
-            <button type="button" class="sheet-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-filter="booked">Booked</button>
-            <button type="button" class="sheet-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-filter="urgent">Urgent Seepage</button>
-            <button type="button" class="sheet-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-filter="screened">Screened Out</button>
+            <button type="button" class="sheet-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-filter="booked">Booked (3)</button>
+            <button type="button" class="sheet-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-filter="urgent">Urgent Seepage (1)</button>
+            <button type="button" class="sheet-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:border-obsidian-900 transition-all" data-filter="screened">Screened Out (1)</button>
           </div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden reveal">
-          <div class="bg-obsidian-900 text-slate-300 px-5 py-3 flex items-center justify-between text-xs font-mono">
+          <div class="bg-obsidian-900 text-slate-300 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-signal"></span>
-              <span>AcanRelay — Dispatch Lead Tracker (Google Sheets Sync)</span>
+              <span>AcanRelay — Sample Dispatch Sheet (Illustrative Data Only)</span>
             </div>
-            <span class="hidden sm:inline text-slate-400">Timezone: Local CST · Instant Email Alert Active</span>
+            <span id="sheetCountLabel" class="text-sky-300">Showing 4 of 4 sample calls</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[880px] text-sm">
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   <th class="py-3.5 px-4">Logged</th>
-                  <th class="py-3.5 px-4">Caller</th>
-                  <th class="py-3.5 px-4">Property Address</th>
+                  <th class="py-3.5 px-4">Caller (Masked)</th>
+                  <th class="py-3.5 px-4">Service Area</th>
                   <th class="py-3.5 px-4">Captured Issue &amp; Triage Notes</th>
                   <th class="py-3.5 px-4">Inspection Slot</th>
                   <th class="py-3.5 px-4">Status</th>
@@ -972,31 +974,31 @@
               <tbody class="divide-y divide-slate-200">
                 <tr class="sheet-row hover:bg-slate-50/90 transition-colors" data-status="booked">
                   <td class="py-4 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">Dec 29 · 7:43 AM</td>
-                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-obsidian-900 block">Mark Davis</strong><span class="font-mono text-xs text-slate-500">+1 817-555-0194</span></td>
-                  <td class="py-4 px-4 text-slate-700">415 Oak Ridge Dr, Plano, TX 75023</td>
+                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-obsidian-900 block">Mark D.</strong><span class="font-mono text-xs text-slate-500">+1 (817) 555-01XX</span></td>
+                  <td class="py-4 px-4 text-slate-700">Oak Ridge Area, Plano, TX 75023</td>
                   <td class="py-4 px-4 text-slate-700">Exterior brick stair-step crack, crawlspace dampness (Homeowner)</td>
                   <td class="py-4 px-4 font-mono text-xs font-semibold text-obsidian-900 whitespace-nowrap">Dec 29 · 11:00 AM</td>
                   <td class="py-4 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Booked</span></td>
                 </tr>
                 <tr class="sheet-row hover:bg-slate-50/90 transition-colors" data-status="urgent booked">
                   <td class="py-4 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">Dec 29 · 9:42 PM</td>
-                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-obsidian-900 block">David Brooks</strong><span class="font-mono text-xs text-slate-500">+1 817-555-0128</span></td>
-                  <td class="py-4 px-4 text-slate-700">920 Elm St, Fort Worth, TX 76102</td>
+                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-obsidian-900 block">David B.</strong><span class="font-mono text-xs text-slate-500">+1 (817) 555-01XX</span></td>
+                  <td class="py-4 px-4 text-slate-700">Elm St Corridor, Fort Worth, TX 76102</td>
                   <td class="py-4 px-4 text-slate-700">Active water seeping west basement wall, sump pump failing</td>
                   <td class="py-4 px-4 font-mono text-xs font-semibold text-obsidian-900 whitespace-nowrap">Dec 30 · 9:00 AM</td>
                   <td class="py-4 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Urgent · Booked</span></td>
                 </tr>
                 <tr class="sheet-row hover:bg-slate-50/90 transition-colors" data-status="booked">
                   <td class="py-4 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">Dec 30 · 2:15 PM</td>
-                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-obsidian-900 block">Rachael Turner</strong><span class="font-mono text-xs text-slate-500">+1 972-555-0163</span></td>
-                  <td class="py-4 px-4 text-slate-700">118 Cedar Creek Ln, McKinney, TX 75070</td>
+                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-obsidian-900 block">Rachael T.</strong><span class="font-mono text-xs text-slate-500">+1 (972) 555-01XX</span></td>
+                  <td class="py-4 px-4 text-slate-700">Cedar Creek Area, McKinney, TX 75070</td>
                   <td class="py-4 px-4 text-slate-700">Horizontal crack / bowing north wall flagged in pre-sale inspection</td>
                   <td class="py-4 px-4 font-mono text-xs font-semibold text-obsidian-900 whitespace-nowrap">Dec 31 · 10:00 AM</td>
                   <td class="py-4 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Booked</span></td>
                 </tr>
                 <tr class="sheet-row hover:bg-slate-50/90 transition-colors" data-status="screened">
                   <td class="py-4 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">Dec 30 · 1:25 PM</td>
-                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-slate-600 block">Caller #408</strong><span class="font-mono text-xs text-slate-400">+1 940-555-0149</span></td>
+                  <td class="py-4 px-4 whitespace-nowrap"><strong class="text-slate-600 block">Caller #408</strong><span class="font-mono text-xs text-slate-400">+1 (940) 555-01XX</span></td>
                   <td class="py-4 px-4 text-slate-500">Wise County (Outside Metro ZIP)</td>
                   <td class="py-4 px-4 text-slate-500">Tenant in mobile home — politely declined per shop scope rules</td>
                   <td class="py-4 px-4 font-mono text-xs text-slate-400 whitespace-nowrap">— Slot Protected</td>
@@ -1006,6 +1008,9 @@
             </table>
           </div>
         </div>
+        <p class="text-xs text-slate-500 mt-3 text-center">
+          Shown with fictional placeholder entries. In production, each contractor receives an isolated, private Google Sheet and calendar connection—homeowner details are never shared or displayed publicly.
+        </p>
       </div>
     </section>
 
@@ -1069,7 +1074,7 @@
     <!-- =========================================================
          9. INTERACTIVE FAQ ACCORDION (#faq)
     ========================================================== -->
-    <section id="faq" class="py-16 lg:py-24 bg-stonebg border-b border-slate-200/80">
+    <section id="faq" class="py-16 lg:py-24 bg-stonebg border-b border-slate-200">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12 reveal">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-electric mb-2">Straight Answers</p>
@@ -1080,7 +1085,7 @@
 
         <div class="space-y-3 reveal" id="faqList">
           <div class="faq-item border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
-            <button type="button" class="faq-trigger w-full px-6 py-4.5 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors" aria-expanded="false">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors" aria-expanded="false">
               <span class="font-display font-bold text-obsidian-900 text-base">Do I have to port or change my existing business phone number?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -1105,24 +1110,24 @@
 
           <div class="faq-item border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
             <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors" aria-expanded="false">
-              <span class="font-display font-bold text-obsidian-900 text-base">Which calendars and CRMs does AcanRelay connect to?</span>
+              <span class="font-display font-bold text-obsidian-900 text-base">How is my homeowners' personal data kept private?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-content max-h-0 opacity-0 px-6">
               <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
-                During your 14-day pilot, Sarah syncs live with Google Calendar or Outlook Calendar (or a dedicated "Inspections" sub-calendar), writes every record to your Google Sheet, and emails instant alerts. On active monthly plans, we can also connect webhooks into tools like Jobber or Housecall Pro.
+                Every contractor operates in an isolated workspace connected directly to their own calendar and private Google Sheet. Your homeowner leads, phone numbers, and call recordings belong strictly to your shop and are never shared, resold, or exposed publicly.
               </p>
             </div>
           </div>
 
           <div class="faq-item border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
             <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors" aria-expanded="false">
-              <span class="font-display font-bold text-obsidian-900 text-base">How do we tweak Sarah's script or handle edge cases?</span>
+              <span class="font-display font-bold text-obsidian-900 text-base">Which calendars and CRMs does AcanRelay connect to?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-content max-h-0 opacity-0 px-6">
               <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
-                We review your pilot transcripts daily to catch and refine edge cases proactively, and you also get a 1-click update link right inside your Lead Tracker sheet plus direct support via <a href="mailto:acanrelay@gmail.com" class="font-semibold text-electric hover:underline">acanrelay@gmail.com</a>.
+                During your 14-day pilot, Sarah syncs live with Google Calendar or Outlook Calendar (or a dedicated "Inspections" sub-calendar), writes every record to your Google Sheet, and emails instant alerts. On active monthly plans, we can also connect webhooks into tools like Jobber or Housecall Pro.
               </p>
             </div>
           </div>
@@ -1154,7 +1159,7 @@
           </a>
           <a
             href="mailto:acanrelay@gmail.com"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white/8 hover:bg-white/14 border border-white/15 text-white font-semibold text-base transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-colors"
           >
             Email acanrelay@gmail.com
           </a>
@@ -1164,14 +1169,14 @@
   </main>
 
   <!-- =========================================================
-       FOOTER (MATCHING DARK LOGO TREATMENT)
+       FOOTER
   ========================================================== -->
   <footer class="bg-obsidian-950 text-slate-400 border-t border-white/10 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
       <div class="flex items-center gap-3">
         <img src="./logo.png" alt="ACAN One Relay" class="h-8 w-auto block" />
         <span class="text-white/20">|</span>
-        <span class="text-slate-400 font-medium">ACAN Solutions</span>
+        <span class="text-slate-400 font-medium">ACAN Solutions · Private Client Workspaces</span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-6">
         <a href="#scenarios" class="hover:text-white transition-colors">Scenarios</a>
@@ -1187,18 +1192,21 @@
   </footer>
 
   <!-- =========================================================
-       INTERACTIVE ENGINE (ANIMATIONS, SLIDER, SYNC, ROI, TABS)
+       INTERACTIVE ENGINE
   ========================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // 1. Scroll Progress Bar
+      // 1. Scroll Progress Bar + Header Elevation Shadow
       const scrollBar = document.getElementById('scrollProgress');
+      const siteHeader = document.getElementById('siteHeader');
       window.addEventListener('scroll', function () {
+        const y = window.scrollY || 0;
         const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+        const pct = docH > 0 ? (y / docH) * 100 : 0;
         if (scrollBar) scrollBar.style.width = pct + '%';
+        if (siteHeader) siteHeader.classList.toggle('is-scrolled', y > 12);
       }, { passive: true });
 
       // 2. Scroll Reveal Observer
@@ -1211,7 +1219,7 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
         revealEls.forEach(function (el) { obs.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
@@ -1240,12 +1248,12 @@
         });
       }
 
-      // 4. Animated Hero Live Dispatch Console Cycle
+      // 4. Hero Live Dispatch Console Cycle
       const traceData = [
         { time: '00:08', speaker: 'HOMEOWNER · SYMPTOM REPORT', text: '"I noticed a stair-step crack on my exterior brick wall and dampness in the crawlspace — do you do free inspections?"' },
-        { time: '00:44', speaker: 'SARAH · QUALIFICATION & ZIP CHECK', text: '"Yes, we offer free on-site evaluations in Plano 75023. I have your address at 415 Oak Ridge Dr and noted crawlspace moisture."' },
+        { time: '00:44', speaker: 'SARAH · QUALIFICATION & ZIP CHECK', text: '"Yes, we offer free on-site evaluations in Plano 75023. I have your address in the Oak Ridge area and noted crawlspace moisture."' },
         { time: '01:06', speaker: 'SARAH · LIVE CALENDAR LOOKUP', text: '"Checking our estimator schedule right now... I have 10:00 AM or 11:00 AM open tomorrow. Which works better for you?"' },
-        { time: '01:51', speaker: 'SYSTEM · DISPATCH CONFIRMED', text: '"Booked for 11:00 AM CST. Confirmation sent to Mark Davis and structured lead row pushed to your Lead Tracker & inbox."' }
+        { time: '01:51', speaker: 'SYSTEM · DISPATCH CONFIRMED', text: '"Booked for 11:00 AM CST. Confirmation sent to Mark D. and structured lead row pushed to your Lead Tracker & inbox."' }
       ];
       const traceSteps = document.querySelectorAll('.trace-step');
       const liveClock = document.getElementById('liveTraceClock');
@@ -1264,29 +1272,34 @@
         });
       }
       traceSteps.forEach(function (el, i) {
-        el.style.cursor = 'pointer';
         el.addEventListener('click', function () { setTrace(i); });
       });
       setInterval(function () {
         setTrace((traceIdx + 1) % traceData.length);
       }, 3800);
 
-      // 5. Interactive 4-Scenario Carousel (Buttons, Tabs, Dots, Auto-Play, Touch Swipe)
-      const track = document.getElementById('carouselTrack');
+      // 5. Bulletproof 4-Scenario Switcher (Tabs, Arrows, Dots, Touch Swipe, Auto-Play)
+      const slidePanels = document.querySelectorAll('.scenario-slide');
       const carousel = document.getElementById('scenarioCarousel');
       const prevBtn = document.getElementById('prevSlide');
       const nextBtn = document.getElementById('nextSlide');
       const slideCounter = document.getElementById('slideCounter');
       const scenarioTabs = document.querySelectorAll('.scenario-tab');
       const carouselDots = document.querySelectorAll('.carousel-dot');
-      const totalSlides = 4;
+      const totalSlides = slidePanels.length;
       let currentSlide = 0;
       let autoSlideTimer = null;
 
       function goToSlide(index) {
         currentSlide = (index + totalSlides) % totalSlides;
-        if (track) track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
-        if (slideCounter) slideCounter.textContent = '0' + (currentSlide + 1) + ' / 0' + totalSlides;
+
+        slidePanels.forEach(function (panel, i) {
+          panel.classList.toggle('is-active', i === currentSlide);
+        });
+
+        if (slideCounter) {
+          slideCounter.textContent = '0' + (currentSlide + 1) + ' / 0' + totalSlides;
+        }
 
         scenarioTabs.forEach(function (tab, i) {
           const active = i === currentSlide;
@@ -1309,7 +1322,7 @@
 
       function startAutoSlide() {
         stopAutoSlide();
-        autoSlideTimer = setInterval(function () { goToSlide(currentSlide + 1); }, 6500);
+        autoSlideTimer = setInterval(function () { goToSlide(currentSlide + 1); }, 7000);
       }
       function stopAutoSlide() {
         if (autoSlideTimer) clearInterval(autoSlideTimer);
@@ -1462,12 +1475,14 @@
         updateROI();
       }
 
-      // 9. Interactive Lead Sheet Filters
+      // 9. Interactive Lead Sheet Filters with Live Counter
       const sheetFilters = document.querySelectorAll('.sheet-filter');
       const sheetRows = document.querySelectorAll('.sheet-row');
+      const sheetCountLabel = document.getElementById('sheetCountLabel');
       sheetFilters.forEach(function (btn) {
         btn.addEventListener('click', function () {
           const f = btn.dataset.filter;
+          let visibleCount = 0;
           sheetFilters.forEach(function (b) {
             const active = b === btn;
             b.classList.toggle('bg-obsidian-900', active);
@@ -1479,8 +1494,13 @@
           });
           sheetRows.forEach(function (row) {
             const tags = (row.dataset.status || '').split(' ');
-            row.style.display = (f === 'all' || tags.indexOf(f) !== -1) ? '' : 'none';
+            const show = (f === 'all' || tags.indexOf(f) !== -1);
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
           });
+          if (sheetCountLabel) {
+            sheetCountLabel.textContent = 'Showing ' + visibleCount + ' of ' + sheetRows.length + ' sample calls';
+          }
         });
       });
 
